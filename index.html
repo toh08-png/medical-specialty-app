@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診療科適性診断 for 医学生</title>
+    <!-- プレミアムな印象を与えるフォント群 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 魅力的な背景用オブジェクト群 -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+    <div class="particles" id="particles"></div>
+
+    <main class="app-container glass-panel">
+        
+        <!-- ==============================================
+             Start Screen
+             ============================================== -->
+        <section id="start-screen" class="screen active">
+            <div class="screen-content start-content">
+                <div class="icon-pulse-wrapper">
+                    <div class="hero-icon">⚕️</div>
+                    <div class="pulse-ring"></div>
+                </div>
+                <h1 class="title">診療科適性診断</h1>
+                <p class="subtitle fade-in-up">あなたに最適な「スペシャリティ」は？</p>
+                <div class="description-box fade-in-up" style="animation-delay: 0.1s;">
+                    <p>全28の診療科の中から、あなたの性格や興味、働き方の希望に基づいて、最も適性が高いと考えられる診療科をAIのロジックで導き出します。</p>
+                    <p class="highlight">直感で12の質問に答えてみてください。</p>
+                </div>
+                <div class="start-action fade-in-up" style="animation-delay: 0.2s;">
+                    <button class="btn btn-primary btn-glow" id="start-btn">
+                        <span>診断をスタート</span>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <p class="question-count-info">全12問 <span>/</span> 所要時間: 約2分</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             Question Screen
+             ============================================== -->
+        <section id="question-screen" class="screen">
+            <div class="progress-container fade-in-down">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    Question <span id="current-q" class="counter">1</span> <span class="divider">/</span> <span id="total-q">12</span>
+                </div>
+            </div>
+            
+            <div class="screen-content question-content">
+                <div class="question-box fade-in-right">
+                    <span class="q-label">Q.</span>
+                    <h2 class="question-text" id="question-text">読み込み中...</h2>
+                </div>
+                
+                <div class="options-container fade-in-up" id="options-container">
+                    <button class="btn btn-option" data-value="2">
+                        <span class="option-icon">🟢</span>
+                        <span class="option-text">強くそう思う</span>
+                    </button>
+                    <button class="btn btn-option" data-value="1">
+                        <span class="option-icon">🟩</span>
+                        <span class="option-text">どちらかといえばそう思う</span>
+                    </button>
+                    <button class="btn btn-option" data-value="-1">
+                        <span class="option-icon">🟧</span>
+                        <span class="option-text">どちらかといえばそう思わない</span>
+                    </button>
+                    <button class="btn btn-option" data-value="-2">
+                        <span class="option-icon">🔴</span>
+                        <span class="option-text">全くそう思わない</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             Result Screen
+             ============================================== -->
+        <section id="result-screen" class="screen">
+            <div class="screen-content result-content">
+                <div class="result-header">
+                    <p class="result-label fade-in-down">あなたの適性ナンバーワンは...</p>
+                </div>
+                
+                <div class="result-card primary-result neon-border fade-in-up" id="primary-result">
+                    <div class="result-icon-box">
+                        <span id="result-icon">🏥</span>
+                    </div>
+                    <div class="result-badge" id="result-category">内科系</div>
+                    <h2 class="result-specialty gradient-text" id="result-title">診療科名</h2>
+                    <div class="score-bar-wrapper">
+                        <div class="score-label">マッチ度</div>
+                        <div class="score-bar"><div class="score-fill" id="result-score-fill" style="width: 95%;"></div></div>
+                    </div>
+                    <p class="result-description" id="result-desc">
+                        診断結果の説明文がここに入ります。性格や志向性から、なぜこの診療科がおすすめなのかを解説します。
+                    </p>
+                </div>
+                
+                <div class="secondary-results fade-in-up" style="animation-delay: 0.2s;">
+                    <h4 class="secondary-title">その他の適性上位</h4>
+                    <div class="secondary-list" id="secondary-list">
+                        <!-- JSにて動的生成 -->
+                    </div>
+                </div>
+
+                <div class="action-container fade-in-up" style="animation-delay: 0.3s;">
+                    <button class="btn btn-secondary" id="restart-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                        もう一度診断する
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
